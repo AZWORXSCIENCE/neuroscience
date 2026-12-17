@@ -1,0 +1,208 @@
+{
+  "concept_id": "neuroscience.fundamentals.neural-networks",
+  "version": "0.1.0",
+  "execution_status": "PROTOTYPE_SANDBOX_PASS_11_OF_11_PENDING_PACKAGED_REPO_CI",
+  "tolerance_policy": {
+    "description": "Exact integer/boolean/string equality for graph adjacency, degrees, cycle detection, and binary threshold states; abs_tol=1e-12, rel_tol=1e-12 for population activity fractions.",
+    "abs_tol": 1e-12,
+    "rel_tol": 1e-12
+  },
+  "cases": [
+    {
+      "id": "NNET_01",
+      "category": "normal",
+      "function": "analyze_directed_network",
+      "input": {"weight_matrix": [[0.0, 0.0, 0.0], [1.0, 0.0, 0.0], [0.0, 1.0, 0.0]]},
+      "expected": {
+        "node_count": 3,
+        "adjacency_matrix": [[0, 0, 0], [1, 0, 0], [0, 1, 0]],
+        "in_degrees": [0, 1, 1],
+        "out_degrees": [1, 1, 0],
+        "excitatory_edge_count": 2,
+        "inhibitory_edge_count": 0,
+        "convergent_nodes": [],
+        "divergent_nodes": [],
+        "has_recurrent_cycle": false,
+        "network_class": "feedforward"
+      },
+      "analytical_reference": "Under W[i][j] convention (j -> i), W[1][0]=1 and W[2][1]=1 represent acyclic feedforward chain 0 -> 1 -> 2 with 2 excitatory edges and 0 cycles.",
+      "abs_tol": 0.0,
+      "rel_tol": 0.0
+    },
+    {
+      "id": "NNET_02",
+      "category": "normal",
+      "function": "simulate_threshold_network",
+      "input": {
+        "initial_state": [1, 0, 0],
+        "weight_matrix": [[0.0, 0.0, 0.0], [1.0, 0.0, 0.0], [0.0, 1.0, 0.0]],
+        "thresholds": [0.5, 0.5, 0.5],
+        "steps": 3
+      },
+      "expected": {
+        "trajectory": [[1, 0, 0], [0, 1, 0], [0, 0, 1], [0, 0, 0]],
+        "population_activity": [0.3333333333333333, 0.3333333333333333, 0.3333333333333333, 0.0],
+        "final_state": [0, 0, 0],
+        "is_fixed_point": false
+      },
+      "analytical_reference": "A pulse at node 0 propagates deterministically down chain 0->1->2 in 1 step per synapse and exits at step 3: [1,0,0]->[0,1,0]->[0,0,1]->[0,0,0].",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "NNET_03",
+      "category": "normal",
+      "function": "analyze_directed_network",
+      "input": {"weight_matrix": [[0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [1.0, 1.0, 0.0]]},
+      "expected": {
+        "node_count": 3,
+        "adjacency_matrix": [[0, 0, 0], [0, 0, 0], [1, 1, 0]],
+        "in_degrees": [0, 0, 2],
+        "out_degrees": [1, 1, 0],
+        "excitatory_edge_count": 2,
+        "inhibitory_edge_count": 0,
+        "convergent_nodes": [2],
+        "divergent_nodes": [],
+        "has_recurrent_cycle": false,
+        "network_class": "feedforward"
+      },
+      "analytical_reference": "Edges 0->2 and 1->2 converge on node 2 (in-degree 2), forming an acyclic convergent motif.",
+      "abs_tol": 0.0,
+      "rel_tol": 0.0
+    },
+    {
+      "id": "NNET_04",
+      "category": "normal",
+      "function": "step_threshold_network",
+      "input": {
+        "state": [1, 1, 0],
+        "weight_matrix": [[0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [1.0, 1.0, 0.0]],
+        "thresholds": [0.5, 0.5, 1.5]
+      },
+      "expected": [0, 0, 1],
+      "analytical_reference": "Convergent coincidence detector: node 2 receives h_2 = 1*1 + 1*1 = 2.0 >= 1.5, so x_2(1) = 1 while nodes 0 and 1 receive 0 < 0.5.",
+      "abs_tol": 0.0,
+      "rel_tol": 0.0
+    },
+    {
+      "id": "NNET_05",
+      "category": "normal",
+      "function": "step_threshold_network",
+      "input": {
+        "state": [1, 1, 0],
+        "weight_matrix": [[0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [1.0, -1.0, 0.0]],
+        "thresholds": [0.5, 0.5, 0.5]
+      },
+      "expected": [0, 0, 0],
+      "analytical_reference": "Excitatory input (+1.0 from node 0) is cancelled by simultaneous inhibitory input (-1.0 from node 1), yielding h_2 = 0.0 < 0.5 so node 2 remains silent (0).",
+      "abs_tol": 0.0,
+      "rel_tol": 0.0
+    },
+    {
+      "id": "NNET_06",
+      "category": "normal",
+      "function": "analyze_directed_network",
+      "input": {"weight_matrix": [[0.0, 1.0], [1.0, 0.0]]},
+      "expected": {
+        "node_count": 2,
+        "adjacency_matrix": [[0, 1], [1, 0]],
+        "in_degrees": [1, 1],
+        "out_degrees": [1, 1],
+        "excitatory_edge_count": 2,
+        "inhibitory_edge_count": 0,
+        "convergent_nodes": [],
+        "divergent_nodes": [],
+        "has_recurrent_cycle": true,
+        "network_class": "recurrent"
+      },
+      "analytical_reference": "Mutual connections 0->1 and 1->0 form a directed 2-cycle, classifying the network as recurrent.",
+      "abs_tol": 0.0,
+      "rel_tol": 0.0
+    },
+    {
+      "id": "NNET_07",
+      "category": "bounded_behavior",
+      "function": "simulate_threshold_network",
+      "input": {
+        "initial_state": [1, 0],
+        "weight_matrix": [[0.0, 1.0], [1.0, 0.0]],
+        "thresholds": [0.5, 0.5],
+        "steps": 4
+      },
+      "expected": {
+        "trajectory": [[1, 0], [0, 1], [1, 0], [0, 1], [1, 0]],
+        "population_activity": [0.5, 0.5, 0.5, 0.5, 0.5],
+        "final_state": [1, 0],
+        "is_fixed_point": false
+      },
+      "analytical_reference": "Recurrent 2-node loop sustains a deterministic period-2 oscillation [1,0] <-> [0,1] with constant bounded population activity 0.5.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "NNET_08",
+      "category": "degenerate",
+      "function": "simulate_threshold_network",
+      "input": {
+        "initial_state": [1, 1],
+        "weight_matrix": [[0.0, 0.0], [0.0, 0.0]],
+        "thresholds": [0.5, 0.5],
+        "steps": 2
+      },
+      "expected": {
+        "trajectory": [[1, 1], [0, 0], [0, 0]],
+        "population_activity": [1.0, 0.0, 0.0],
+        "final_state": [0, 0],
+        "is_fixed_point": true
+      },
+      "analytical_reference": "With zero synaptic weights and zero external drive, all units drop to 0 at step 1 and remain at fixed point [0, 0] at step 2.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "NNET_09",
+      "category": "normal",
+      "function": "analyze_directed_network",
+      "input": {"weight_matrix": [[0.0, 0.0, 0.0], [1.0, 0.0, 0.0], [-0.5, 0.0, 0.0]]},
+      "expected": {
+        "node_count": 3,
+        "adjacency_matrix": [[0, 0, 0], [1, 0, 0], [1, 0, 0]],
+        "in_degrees": [0, 1, 1],
+        "out_degrees": [2, 0, 0],
+        "excitatory_edge_count": 1,
+        "inhibitory_edge_count": 1,
+        "convergent_nodes": [],
+        "divergent_nodes": [0],
+        "has_recurrent_cycle": false,
+        "network_class": "feedforward"
+      },
+      "analytical_reference": "Node 0 projects to both node 1 (+1.0) and node 2 (-0.5), yielding out-degree 2 (divergent_nodes=[0]), 1 excitatory edge, and 1 inhibitory edge.",
+      "abs_tol": 0.0,
+      "rel_tol": 0.0
+    },
+    {
+      "id": "NNET_10",
+      "category": "invalid",
+      "function": "analyze_directed_network",
+      "input": {"weight_matrix": [[0.0, 1.0], [0.0]]},
+      "expected_exception": "ValueError",
+      "analytical_reference": "A non-square weight matrix cannot define pairwise connectivity among N nodes.",
+      "abs_tol": 0.0,
+      "rel_tol": 0.0
+    },
+    {
+      "id": "NNET_11",
+      "category": "invalid",
+      "function": "step_threshold_network",
+      "input": {
+        "state": [1, 2],
+        "weight_matrix": [[0.0, 1.0], [1.0, 0.0]],
+        "thresholds": [0.5, 0.5]
+      },
+      "expected_exception": "ValueError",
+      "analytical_reference": "Elementary McCulloch-Pitts binary units accept only state values 0 or 1; value 2 is invalid.",
+      "abs_tol": 0.0,
+      "rel_tol": 0.0
+    }
+  ]
+}

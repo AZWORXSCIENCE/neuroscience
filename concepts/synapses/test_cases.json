@@ -1,0 +1,122 @@
+{
+  "concept_id": "neuroscience.fundamentals.synapses",
+  "version": "0.1.0",
+  "execution_status": "PROTOTYPE_SANDBOX_PASS_11_OF_11_PENDING_PACKAGED_REPO_CI",
+  "tolerance_policy": {
+    "description": "Exact hand-calculated rational arithmetic verified to abs_tol=1e-12, rel_tol=1e-12 for floating-point summation and quantal models; exact matching for reversal-potential classification.",
+    "abs_tol": 1e-12,
+    "rel_tol": 1e-12
+  },
+  "cases": [
+    {
+      "id": "SYNP_01",
+      "category": "normal",
+      "function": "spatial_weighted_sum",
+      "input": {"weights": [0.8, 0.5, -0.6], "inputs": [1.0, 2.0, 1.5]},
+      "expected": 0.9,
+      "analytical_reference": "Hand calculation: (0.8*1.0) + (0.5*2.0) + (-0.6*1.5) = 0.8 + 1.0 - 0.9 = 0.9 (dimensionless).",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "SYNP_02",
+      "category": "invariant",
+      "function": "spatial_weighted_sum",
+      "input": {"weights": [0.75, -0.75], "inputs": [2.0, 2.0]},
+      "expected": 0.0,
+      "analytical_reference": "Equal and opposite synthetic excitatory (+1.5) and inhibitory (-1.5) contributions cancel exactly to 0.0.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "SYNP_03",
+      "category": "degenerate",
+      "function": "spatial_weighted_sum",
+      "input": {"weights": [], "inputs": []},
+      "expected": 0.0,
+      "analytical_reference": "The empty sum over zero synaptic inputs is identically 0.0.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "SYNP_04",
+      "category": "normal",
+      "function": "temporal_summation_trace",
+      "input": {"inputs": [1.0, 1.0, 1.0, 1.0], "decay_factor": 0.5, "initial_state": 0.0},
+      "expected": [1.0, 1.5, 1.75, 1.875],
+      "analytical_reference": "Closed-form geometric partial sums u_t = (1 - 0.5^t)/(1 - 0.5): t=1 -> 1.0, t=2 -> 1.5, t=3 -> 1.75, t=4 -> 1.875.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "SYNP_05",
+      "category": "boundary",
+      "function": "temporal_summation_trace",
+      "input": {"inputs": [0.5, -0.25, 1.0], "decay_factor": 0.0, "initial_state": 10.0},
+      "expected": [0.5, -0.25, 1.0],
+      "analytical_reference": "At the memoryless boundary decay_factor = 0.0, u_t = 0*u_{t-1} + I_t = I_t, eliminating temporal summation.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "SYNP_06",
+      "category": "conceptual_consistency",
+      "function": "classify_postsynaptic_effect",
+      "input": {"v_rest_mv": -65.0, "e_rev_mv": 0.0, "v_threshold_mv": -55.0},
+      "expected": "excitatory_depolarizing",
+      "analytical_reference": "E_rev (0 mV) > V_threshold (-55 mV), typical of non-selective cation ionotropic receptors (e.g., AMPA), driving V_m above firing threshold.",
+      "abs_tol": 0.0,
+      "rel_tol": 0.0
+    },
+    {
+      "id": "SYNP_07",
+      "category": "conceptual_consistency",
+      "function": "classify_postsynaptic_effect",
+      "input": {"v_rest_mv": -65.0, "e_rev_mv": -75.0, "v_threshold_mv": -55.0},
+      "expected": "inhibitory_hyperpolarizing",
+      "analytical_reference": "E_rev (-75 mV) < V_rest (-65 mV), typical of mature neuronal GABA_A Cl- channels with low intracellular Cl-, hyperpolarizing the postsynaptic membrane.",
+      "abs_tol": 0.0,
+      "rel_tol": 0.0
+    },
+    {
+      "id": "SYNP_08",
+      "category": "conceptual_consistency",
+      "function": "classify_postsynaptic_effect",
+      "input": {"v_rest_mv": -65.0, "e_rev_mv": -65.0, "v_threshold_mv": -55.0},
+      "expected": "inhibitory_shunting_or_subthreshold",
+      "analytical_reference": "When E_rev equals V_rest (-65 mV), opening the conductance produces zero resting voltage shift yet clamps/shunts concurrent excitatory currents below threshold.",
+      "abs_tol": 0.0,
+      "rel_tol": 0.0
+    },
+    {
+      "id": "SYNP_09",
+      "category": "normal",
+      "function": "expected_quantal_content",
+      "input": {"release_sites": 20, "release_probability": 0.25},
+      "expected": 5.0,
+      "analytical_reference": "Under uniform binomial quantal release m = N * p_r = 20 * 0.25 = 5.0 expected quanta per presynaptic impulse.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "SYNP_10",
+      "category": "invalid",
+      "function": "spatial_weighted_sum",
+      "input": {"weights": [1.0, 2.0], "inputs": [1.0]},
+      "expected_exception": "ValueError",
+      "analytical_reference": "Mismatched lengths between synaptic weight and input vectors are mathematically undefined for an inner product.",
+      "abs_tol": 0.0,
+      "rel_tol": 0.0
+    },
+    {
+      "id": "SYNP_11",
+      "category": "invalid",
+      "function": "temporal_summation_trace",
+      "input": {"inputs": [1.0, 1.0], "decay_factor": 1.0, "initial_state": 0.0},
+      "expected_exception": "ValueError",
+      "analytical_reference": "A passive leaky membrane requires 0 <= decay_factor < 1; decay_factor = 1.0 violates strict passive leak stability.",
+      "abs_tol": 0.0,
+      "rel_tol": 0.0
+    }
+  ]
+}

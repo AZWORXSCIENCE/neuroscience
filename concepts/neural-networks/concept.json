@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.2.0",
+  "id": "neuroscience.fundamentals.neural-networks",
+  "title": "Biological Neural Networks",
+  "domain": "neuroscience",
+  "level": "intermediate",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "neuroscience.fundamentals.neural-signaling"
+  ],
+  "learning_objectives": [
+    "Define biological neural networks and neural circuits as directed populations of interconnected excitatory and inhibitory neurons operating across local microcircuits and long-range pathways.",
+    "Identify canonical biological circuit motifs (feedforward, recurrent/feedback, convergent, divergent, lateral inhibition) and relate them to population activity and distributed processing.",
+    "Represent small abstract directed networks using binary adjacency matrices A and signed dimensionless weight matrices W under an explicit presynaptic-to-postsynaptic indexing convention (W_{ij}: j -> i).",
+    "Analyze discrete-time synchronous threshold-unit (McCulloch-Pitts) dynamics on small toy graphs to illustrate pulse propagation, coincidence detection, inhibitory cancellation, and bounded recurrent oscillations.",
+    "Articulate fundamental biophysical, architectural, and algorithmic differences between biological neural networks and artificial neural networks, as well as the severe limitations of graph and weighted-sum abstractions."
+  ],
+  "assumptions": [
+    "Matrix indexing convention is explicitly fixed as W_{ij} denoting the directed connection from presynaptic node j to postsynaptic node i.",
+    "Discrete-time binary McCulloch-Pitts units use synchronous updates, binary states x_i(t) in {0, 1}, and dimensionless synthetic weights W_{ij}; continuous spike timing, axonal conduction delays, and analog dendritic integration are omitted.",
+    "Network graphs are strictly bounded toy educational systems (N <= 20 nodes, steps <= 1000) and make zero claims regarding human cognition, consciousness, clinical activity, or personal data.",
+    "Excitatory (>0) and inhibitory (<0) edge signs illustrate simplified circuit balance and do not capture neuromodulation, co-transmission, or glial regulation."
+  ],
+  "equations": [
+    {
+      "latex": "k_i^{\\mathrm{in}} = \\sum_{j=1}^{N} A_{ij}, \\quad k_j^{\\mathrm{out}} = \\sum_{i=1}^{N} A_{ij}",
+      "symbols": [
+        {"symbol": "A_{ij}", "meaning": "Binary directed adjacency indicator (1 if edge j -> i exists, else 0)", "unit": "dimensionless"},
+        {"symbol": "k_i^{\\mathrm{in}}", "meaning": "In-degree (number of incoming connections) of node i", "unit": "dimensionless"},
+        {"symbol": "k_j^{\\mathrm{out}}", "meaning": "Out-degree (number of outgoing connections) of node j", "unit": "dimensionless"},
+        {"symbol": "N", "meaning": "Number of nodes in the network", "unit": "dimensionless"}
+      ]
+    },
+    {
+      "latex": "h_i(t) = \\sum_{j=1}^{N} W_{ij} x_j(t) + b_i",
+      "symbols": [
+        {"symbol": "h_i(t)", "meaning": "Total synthetic net input to postsynaptic node i at discrete step t", "unit": "dimensionless"},
+        {"symbol": "W_{ij}", "meaning": "Signed synthetic connection weight from presynaptic node j to postsynaptic node i", "unit": "dimensionless"},
+        {"symbol": "x_j(t)", "meaning": "Binary activity state of node j at step t in {0, 1}", "unit": "dimensionless"},
+        {"symbol": "b_i", "meaning": "External synthetic input drive to node i", "unit": "dimensionless"}
+      ]
+    },
+    {
+      "latex": "x_i(t+1) = H\\left(h_i(t) - \\theta_i\\right) = \\begin{cases} 1, & h_i(t) \\ge \\theta_i \\\\ 0, & h_i(t) < \\theta_i \\end{cases}",
+      "symbols": [
+        {"symbol": "x_i(t+1)", "meaning": "Updated binary state of node i at step t+1", "unit": "dimensionless"},
+        {"symbol": "H(\\cdot)", "meaning": "Heaviside unit step function with H(0) = 1", "unit": "dimensionless"},
+        {"symbol": "\\theta_i", "meaning": "Firing threshold of node i", "unit": "dimensionless"}
+      ]
+    },
+    {
+      "latex": "\\rho(t) = \\frac{1}{N} \\sum_{i=1}^{N} x_i(t)",
+      "symbols": [
+        {"symbol": "\\rho(t)", "meaning": "Instantaneous population activity fraction in [0, 1]", "unit": "dimensionless"},
+        {"symbol": "N", "meaning": "Total number of network units", "unit": "dimensionless"},
+        {"symbol": "x_i(t)", "meaning": "Binary state of unit i at step t", "unit": "dimensionless"}
+      ]
+    }
+  ],
+  "references": [
+    "kandel2021principles",
+    "purves2001neuroscience",
+    "dayan2001theoretical",
+    "gerstner2014neuronal",
+    "beniaguev2021single",
+    "vaaga2014dual",
+    "mcculloch1943logical",
+    "luo2021architectures",
+    "bullmore2009complex",
+    "zador2019critique"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "AI-assisted draft synthesis; independent human scientific review and formal rights clearance remain deferred.",
+      "Toy threshold graphs omit asynchronous spiking, heterogeneous neuronal cell classes, dendritic compartment computation, conduction delays, neuromodulatory state changes, and glial interactions.",
+      "Cannot reproduce or predict cognition, consciousness, clinical brain signals, or individual behavior."
+    ]
+  },
+  "evidence": [
+    "evidence.md"
+  ]
+}

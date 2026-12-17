@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.2.0",
+  "id": "neuroscience.fundamentals.membrane-potential",
+  "title": "Membrane Potential",
+  "domain": "neuroscience",
+  "level": "beginner",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "neuroscience.fundamentals.neuron-structure",
+    "biology.cell.membrane-transport"
+  ],
+  "learning_objectives": [
+    "Define transmembrane electrical potential difference using the physiological sign convention V_m = V_in - V_out with extracellular reference V_out = 0 V.",
+    "Distinguish chemical concentration gradients from electrical potential forces and explain how their balance defines an ion's electrochemical equilibrium potential.",
+    "Apply the Nernst equation and the monovalent Goldman-Hodgkin-Katz (GHK) voltage equation to hypothetical concentration and permeability scenarios.",
+    "Explain why a living neuron's resting membrane potential is a metabolically sustained non-equilibrium steady state involving multiple permeant ions and Na+/K+-ATPase transport rather than a single-ion equilibrium.",
+    "Relate membrane capacitance (Q = C_m V_m, I_C = C_m dV_m/dt) to depolarization, hyperpolarization, and the tiny fractional ion movement required to generate physiological voltages."
+  ],
+  "assumptions": [
+    "Voltage sign convention is strictly V_m = V_in - V_out (extracellular fluid referenced to 0 V).",
+    "Ideal dilute electrolyte solutions are assumed so thermodynamic ion activities are approximated by molar concentrations.",
+    "The Goldman-Hodgkin-Katz voltage derivation assumes a homogeneous membrane, constant transmembrane electric field, independent passive monovalent electrodiffusion (K+, Na+, Cl-), and zero net ionic current at steady state.",
+    "Electrogenic pump current (e.g., 3 Na+ out : 2 K+ in via Na+/K+-ATPase) and divalent ions (e.g., Ca2+) are omitted from the basic monovalent GHK formula and discussed qualitatively.",
+    "All numerical examples use hypothetical educational concentrations and exact SI 2019 physical constants (R and F), not measurements from real individuals."
+  ],
+  "equations": [
+    {
+      "latex": "V_m = V_{\\mathrm{in}} - V_{\\mathrm{out}}",
+      "symbols": [
+        {"symbol": "V_m", "meaning": "Transmembrane electrical potential difference", "unit": "V (or mV)"},
+        {"symbol": "V_{\\mathrm{in}}", "meaning": "Intracellular electrical potential", "unit": "V (or mV)"},
+        {"symbol": "V_{\\mathrm{out}}", "meaning": "Extracellular reference electrical potential", "unit": "V (or mV)"}
+      ]
+    },
+    {
+      "latex": "E_{\\mathrm{ion}} = \\frac{RT}{zF}\\ln\\left(\\frac{[\\mathrm{ion}]_{\\mathrm{out}}}{[\\mathrm{ion}]_{\\mathrm{in}}}\\right)",
+      "symbols": [
+        {"symbol": "E_{\\mathrm{ion}}", "meaning": "Single-ion Nernst equilibrium potential", "unit": "V"},
+        {"symbol": "R", "meaning": "Molar gas constant (8.314462618...)", "unit": "J mol^-1 K^-1"},
+        {"symbol": "T", "meaning": "Absolute temperature", "unit": "K"},
+        {"symbol": "z", "meaning": "Signed integer ionic valence", "unit": "dimensionless"},
+        {"symbol": "F", "meaning": "Faraday constant (96485.33212...)", "unit": "C mol^-1"},
+        {"symbol": "[\\mathrm{ion}]_{\\mathrm{out}}", "meaning": "Extracellular ion concentration", "unit": "mol L^-1 (or mM)"},
+        {"symbol": "[\\mathrm{ion}]_{\\mathrm{in}}", "meaning": "Intracellular ion concentration", "unit": "mol L^-1 (or mM)"}
+      ]
+    },
+    {
+      "latex": "V_m = \\frac{RT}{F}\\ln\\left(\\frac{P_{\\mathrm{K}}[\\mathrm{K}^+]_{\\mathrm{out}} + P_{\\mathrm{Na}}[\\mathrm{Na}^+]_{\\mathrm{out}} + P_{\\mathrm{Cl}}[\\mathrm{Cl}^-]_{\\mathrm{in}}}{P_{\\mathrm{K}}[\\mathrm{K}^+]_{\\mathrm{in}} + P_{\\mathrm{Na}}[\\mathrm{Na}^+]_{\\mathrm{in}} + P_{\\mathrm{Cl}}[\\mathrm{Cl}^-]_{\\mathrm{out}}}\\right)",
+      "symbols": [
+        {"symbol": "V_m", "meaning": "Steady-state monovalent GHK membrane potential", "unit": "V"},
+        {"symbol": "P_{\\mathrm{K}}, P_{\\mathrm{Na}}, P_{\\mathrm{Cl}}", "meaning": "Membrane permeabilities (or relative permeability weights) to K+, Na+, and Cl-", "unit": "m s^-1 (or dimensionless relative ratio)"},
+        {"symbol": "[\\mathrm{K}^+], [\\mathrm{Na}^+], [\\mathrm{Cl}^-]", "meaning": "Extracellular (out) and intracellular (in) monovalent ion concentrations", "unit": "mol L^-1 (or mM)"}
+      ]
+    },
+    {
+      "latex": "Q = C_m V_m, \\quad I_C = C_m \\frac{dV_m}{dt}",
+      "symbols": [
+        {"symbol": "Q", "meaning": "Separated electrical charge across membrane surfaces", "unit": "C"},
+        {"symbol": "C_m", "meaning": "Total membrane electrical capacitance", "unit": "F"},
+        {"symbol": "V_m", "meaning": "Transmembrane electrical potential difference", "unit": "V"},
+        {"symbol": "I_C", "meaning": "Capacitive transmembrane current", "unit": "A"},
+        {"symbol": "t", "meaning": "Time", "unit": "s"}
+      ]
+    },
+    {
+      "latex": "V_{\\mathrm{df}} = V_m - E_{\\mathrm{ion}}",
+      "symbols": [
+        {"symbol": "V_{\\mathrm{df}}", "meaning": "Net electrochemical driving force on an ion species", "unit": "V (or mV)"},
+        {"symbol": "V_m", "meaning": "Current transmembrane potential", "unit": "V (or mV)"},
+        {"symbol": "E_{\\mathrm{ion}}", "meaning": "Equilibrium potential of the ion species", "unit": "V (or mV)"}
+      ]
+    }
+  ],
+  "references": [
+    "kandel2021principles",
+    "purves2001neuroscience",
+    "augustine2023neuroscience",
+    "bear2016exploring",
+    "alberts2002mboc",
+    "alberts2022mboc7",
+    "hille2001ionchannels",
+    "dayan2001theoretical",
+    "gerstner2014neuronal",
+    "mitocw901",
+    "bipm2019si",
+    "attwell2001energy",
+    "nernst1889elektromotorische",
+    "goldman1943potential",
+    "hodgkin1949katz",
+    "clausen2017nakatpase",
+    "gentet2000capacitance"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "AI-assisted draft synthesis; independent human scientific review and formal rights clearance remain deferred.",
+      "Nernst and GHK models idealize bulk dilute solutions and ignore non-ideal activity coefficients, spatially inhomogeneous electric fields, divalent ions, electrogenic pump contributions, and rapid transient channel gating.",
+      "Strictly educational and nonclinical; calculations must not be applied to clinical electrophysiology, diagnosis, or electrical stimulation procedures."
+    ]
+  },
+  "evidence": [
+    "evidence.md"
+  ]
+}

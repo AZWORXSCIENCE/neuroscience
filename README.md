@@ -3,16 +3,26 @@
 # neuroscience
 Ilmu saraf
 
-**Reserved · Applied & Advanced Sciences** — Neuroscience education and safe computational models.
+**Draft-active · Applied & Advanced Sciences** — Neuroscience education and safe computational models. Core [1.2.0](https://github.com/AZWORXSCIENCE/core/tree/538f9dc36969837593076d0c4921b22f181a10e8) pinned. Founder provided Gemini research; ChatGPT performed engineering integration. All content is an educational draft, L0 / NOASSERTION. No scientific certification, release, blanket license grant or hazardous real-world procedures. Human scientific and rights reviews remain pending.
 
-This repository holds a place in the [organization registry](https://github.com/AZWORXSCIENCE/science/blob/main/registry/repositories.json). No implementation, dataset or reviewed release is available here.
+## Mission 08 — six concept packages
 
-## Before activation
+- [neuron structure](concepts/neuron-structure/theory.md) · `neuroscience.fundamentals.neuron-structure` · [Bahasa Indonesia](concepts/neuron-structure/learn.id.md)
+- [membrane potential](concepts/membrane-potential/theory.md) · `neuroscience.fundamentals.membrane-potential` · [Bahasa Indonesia](concepts/membrane-potential/learn.id.md)
+- [synapses](concepts/synapses/theory.md) · `neuroscience.fundamentals.synapses` · [Bahasa Indonesia](concepts/synapses/learn.id.md)
+- [neural signaling](concepts/neural-signaling/theory.md) · `neuroscience.fundamentals.neural-signaling` · [Bahasa Indonesia](concepts/neural-signaling/learn.id.md)
+- [neural networks](concepts/neural-networks/theory.md) · `neuroscience.fundamentals.neural-networks` · [Bahasa Indonesia](concepts/neural-networks/learn.id.md)
+- [neuroplasticity](concepts/neuroplasticity/theory.md) · `neuroscience.fundamentals.neuroplasticity` · [Bahasa Indonesia](concepts/neuroplasticity/learn.id.md)
 
-1. Document the use case, prerequisites and scope under the [master blueprint](https://github.com/AZWORXSCIENCE/science/blob/main/MASTER_BLUEPRINT.md).
-2. Identify a reviewer, sources, reuse rights and reproducible checks under the [scientific standard](https://github.com/AZWORXSCIENCE/science/blob/main/standards/SCIENTIFIC_STANDARD.md).
-3. Record owner approval in the central decision log and update the registry before starting implementation.
+## Reproduce engineering checks
 
-See [contribution guidance](CONTRIBUTING.md) and [agent instructions](AGENTS.md).
+With Core checked out at the pinned revision:
 
-[Governance V2.1](https://github.com/AZWORXSCIENCE/science/blob/main/decisions/0002-governance-v2.1.md) · [Multi-license policy](https://github.com/AZWORXSCIENCE/science/blob/main/LICENSING.md). Reserved status remains unchanged; no blanket license grant.
+```sh
+python path/to/core/validator.py concepts/*/concept.json
+python -I -B tests/run_cases.py .
+```
+
+[Mission plan](MISSION_08_PLAN.md) · [Research summary](RESEARCH_SUMMARY.md) · [Integration evidence](evidence/mission-08-integration.json) · [Source registry](SOURCE_REGISTRY.json) · [Contributing](CONTRIBUTING.md) · [Agent instructions](AGENTS.md).
+
+[Organization registry](https://github.com/AZWORXSCIENCE/science/blob/main/registry/repositories.json) · [Governance V2.1](https://github.com/AZWORXSCIENCE/science/blob/main/decisions/0002-governance-v2.1.md) · [Multi-license policy](https://github.com/AZWORXSCIENCE/science/blob/main/LICENSING.md). Existing Atlas branding preserved.
