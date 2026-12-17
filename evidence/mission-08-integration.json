@@ -1,0 +1,117 @@
+{
+  "mission": "08",
+  "repository": "neuroscience",
+  "provenance": {
+    "input": "Founder-supplied Gemini research handoff; ChatGPT engineering integration only",
+    "archive": "AZWORXSCIENCE-Neuroscience-Mission08.zip",
+    "archive_sha256": "63e537c56488f29e22fe88060c418365de5032cee99d3fe098cd1912568078a2",
+    "source_rights_review": "pending",
+    "scientific_human_review": "pending"
+  },
+  "validation_level": "L0",
+  "license": "NOASSERTION",
+  "core_revision": "538f9dc36969837593076d0c4921b22f181a10e8",
+  "schema_version": "1.2.0",
+  "inventory": {
+    "neuron-structure": {
+      "id": "neuroscience.fundamentals.neuron-structure",
+      "prerequisites": [
+        "biology.cell.cell-structure"
+      ]
+    },
+    "membrane-potential": {
+      "id": "neuroscience.fundamentals.membrane-potential",
+      "prerequisites": [
+        "neuroscience.fundamentals.neuron-structure",
+        "biology.cell.membrane-transport"
+      ]
+    },
+    "synapses": {
+      "id": "neuroscience.fundamentals.synapses",
+      "prerequisites": [
+        "neuroscience.fundamentals.neuron-structure",
+        "neuroscience.fundamentals.membrane-potential"
+      ]
+    },
+    "neural-signaling": {
+      "id": "neuroscience.fundamentals.neural-signaling",
+      "prerequisites": [
+        "neuroscience.fundamentals.membrane-potential",
+        "neuroscience.fundamentals.synapses"
+      ]
+    },
+    "neural-networks": {
+      "id": "neuroscience.fundamentals.neural-networks",
+      "prerequisites": [
+        "neuroscience.fundamentals.neural-signaling"
+      ]
+    },
+    "neuroplasticity": {
+      "id": "neuroscience.fundamentals.neuroplasticity",
+      "prerequisites": [
+        "neuroscience.fundamentals.neural-networks",
+        "neuroscience.fundamentals.synapses"
+      ]
+    }
+  },
+  "handoff_sha256": {
+    "CONCEPT_DEPENDENCIES.json": "41b0d96b42dcc7d57f2d9a135ce5084c069c836f4e75a045b77051c1ef251921",
+    "MANIFEST.json": "f4b4e5f4bc47ae7151f6986cb8639d9c39f026c69783881b47ddf78d2c4750b1",
+    "REFERENCES.bib": "b2f31f8940edfb77564e69fc0095814790b1d976608c942c854255bd581d61fe",
+    "RESEARCH_SUMMARY.md": "9fb0d7d1b9462d0a62279c2555977ebe9eb7c79432f1b16b7f3fbce0e13caaf9",
+    "SOURCE_REGISTRY.json": "21882e9eff0c067df6b78a401af4a02bffb5791d05d4d65f003ddf1abc7ec034",
+    "concepts/membrane-potential/concept.json": "61bc329a2f842e233c9eb9dba35802e7c5345e7c27f66cc1809e9c91225c58b9",
+    "concepts/membrane-potential/derivation.md": "3f7d9d8a28a5ef1eb57ffc0ae54d3b68ed05d456153669341f35f188f57eb5e6",
+    "concepts/membrane-potential/evidence.md": "553be3b7b89cefc0dc38bcc9006162a2719b4e43ac09af64ea8e79afe6caf990",
+    "concepts/membrane-potential/examples.py": "85c4539b6bdaa13a6f008f3893b7d8c9acabec825e433ee4abcaf9d0dcb342e6",
+    "concepts/membrane-potential/learn.id.md": "87555bf1328ffa69caba40bcd620671a8028074458946130bb14877ca22421d1",
+    "concepts/membrane-potential/references.bib": "424c911e28f5e7bc0d505dee6e89d847a79ae5bc9fbef31e833f1db10cb544bf",
+    "concepts/membrane-potential/test_cases.json": "229520ac09e39a4497b9b3bbb22e0e0f43327ec4f4073b08c9a735d547210eff",
+    "concepts/membrane-potential/theory.md": "e8dad8fda4230c568fbfb2413644c77737249dd98c32e2c570e114bc360d3441",
+    "concepts/neural-networks/concept.json": "6d9c2024a0f40f5ea81f1ac2bf230cac3063742a03d191dee652e7c46a2f18f7",
+    "concepts/neural-networks/derivation.md": "baee7d5cd11478d73b15555b9d2bfeb42c1bcf9bf193095bf70a0e7f97eff064",
+    "concepts/neural-networks/evidence.md": "4dab514ccfaea80d88232538078b691c1c17bac40308c78dad4d27a21cd135f2",
+    "concepts/neural-networks/examples.py": "b996fe979468c2c489282d6f28a623fc9f81ad633216c7e69a43fb12b5ba809b",
+    "concepts/neural-networks/learn.id.md": "ff43c62e0a4a0599abef7ebf6eead9c759d8eec30693ce917c4f88cd2cd2e9d0",
+    "concepts/neural-networks/references.bib": "29acc1731d27931043f1c9c0ef39a46d9230875107efcab9d2041404bf52c825",
+    "concepts/neural-networks/test_cases.json": "634402ea5ee20b4245be97538c64289eb2c57fa702878b691d323ae50cb9db63",
+    "concepts/neural-networks/theory.md": "557b953a2e7db1f89e9e2500d629749dbf50831d53cd06aa2e6076b3afdb5eb1",
+    "concepts/neural-signaling/concept.json": "762d47a8dc3356608c602293a12c11e6a90e72a09c37f29270f652d4911bc172",
+    "concepts/neural-signaling/derivation.md": "da024dd2c20dae149c68c3a0380a50ea3dd8ca844b630fc9b30aa66caae93b04",
+    "concepts/neural-signaling/evidence.md": "d621c2a63dd101314db9f1e2174a296fc5439ed764f2af9b701465a3df0def50",
+    "concepts/neural-signaling/examples.py": "76dfddf3435b5618fea5a867cd159b671b3da9ada36007d639f56df247b8db5b",
+    "concepts/neural-signaling/learn.id.md": "4b22fe3979594219f6d8d6942876210e752dd503540d26fc3b6074c2027067aa",
+    "concepts/neural-signaling/references.bib": "f50befa355abf9f3a14313ad8f9793a847f379b8923f1786c5cc91f3884b1490",
+    "concepts/neural-signaling/test_cases.json": "64561795467b238001f7ee646a9b8c2118b757d890e1c9bc68b91564ffd0ff31",
+    "concepts/neural-signaling/theory.md": "50f07d3d31f57223b59e336e0fa91dcbbc9927ce1dc30c8e73199d33913cae57",
+    "concepts/neuron-structure/concept.json": "ed9f73cbe1975025905e41bfc9c28b3cb0803694a989b61634f3cf9774d6ef46",
+    "concepts/neuron-structure/derivation.md": "2c779d94704f25baf6aa79e8555439ecde451c6e45a878d1fd5e102af5e5e709",
+    "concepts/neuron-structure/evidence.md": "db4b2cf8158cfb5f31a78b43e575a815d1bcdab6a94d401eba47801aa02f9a2a",
+    "concepts/neuron-structure/examples.py": "ed01af5e878dc980e474906e355a0cc0fd4d6b4c89edbd8d0f88ed947e285bd4",
+    "concepts/neuron-structure/learn.id.md": "fb35b8bab6866f760f1494095896838bbe4d48d9421c404ac97e27b6ed8dc541",
+    "concepts/neuron-structure/references.bib": "6e15ec112baab89f799916c08fc9b04debdccedfd50cd5903af9ddf081dae7c2",
+    "concepts/neuron-structure/test_cases.json": "1c727f2ad4dea9c43a9c6d3e24b5cfc2a4ea7b318b671a139311ef10b3dc1e4e",
+    "concepts/neuron-structure/theory.md": "c4dcafb80bcfbb237f5a1fcd6aef63c60026472e4e2e31927b8718c74582f0ea",
+    "concepts/neuroplasticity/concept.json": "45f143c9dbb946243dcd44e5e02afc31aa584ce2235efc88e4a9f074139f092d",
+    "concepts/neuroplasticity/derivation.md": "164da4abad93c309b3627dde8efe17094da7a3fdcceb6d783b4d006c527d4919",
+    "concepts/neuroplasticity/evidence.md": "09fc2f895f3abb65d861b1da281001ca4de4939801d41625d7d5b98aef4781a8",
+    "concepts/neuroplasticity/examples.py": "c7381ca60db25829683b3f91bf51f10104f384216571712f888ebc77c24bb872",
+    "concepts/neuroplasticity/learn.id.md": "11ba142a3c4acaf38671c1db9659203c3ab9238cf5741d8ab0352a5aad6ee3c8",
+    "concepts/neuroplasticity/references.bib": "891fee34cf3b0ef7b27321bae728751a77d1782e75289a03ad77cd588f62703f",
+    "concepts/neuroplasticity/test_cases.json": "efb6c3a96d04c83e801378ac460733f005686f9100b493fa9b68740bd31c3c98",
+    "concepts/neuroplasticity/theory.md": "85caba6809cdf93e46ecde3ca50138266e5d448d3f19d691a72537759082eae1",
+    "concepts/synapses/concept.json": "b854d1939bf3ff6acfa0435ddb8c337ca066fd3de9d5d36c3b168254f32c772e",
+    "concepts/synapses/derivation.md": "eb02ab6de926368d590a74449880690f9f6c0e08493c291019902b96dddc4f7d",
+    "concepts/synapses/evidence.md": "6280fde794425cdfdb20c53ffe0ddd6138ff4d5599a57fefb2ca31e9cd93e616",
+    "concepts/synapses/examples.py": "8381b50fda4129ce5596935782de8b415d345783c1ddee378629447e9fd52645",
+    "concepts/synapses/learn.id.md": "9ed75d572f849eda1b44505045f9cdb3e7a4cef069960934de7e254c5d716397",
+    "concepts/synapses/references.bib": "391afc125761d81d36588e14eab33582292523672243ef254f15a50b1243d8be",
+    "concepts/synapses/test_cases.json": "84250856cd65182e7e32592965aeefe535caa77754f062c43b09573668a1c04b",
+    "concepts/synapses/theory.md": "fb6666f8f4e37d098fd5221958dab0f10c62fc0a7f893db760ae44201928d42d"
+  },
+  "expected_test_cases": 69,
+  "local_environment": {
+    "python": "3.12.16"
+  },
+  "verified_scope": "ZIP integrity, UTF-8, strict JSON, official Core validator, manifest case execution, bibliography key parity, canonical ID and prerequisite matches. Not validation of external publications or scientific truth. Original Gemini handoff files preserved. CI separately records actual rerun outcomes."
+}

@@ -1,0 +1,161 @@
+{
+  "concept_id": "neuroscience.fundamentals.neuron-structure",
+  "version": "0.1.0",
+  "execution_status": "PROTOTYPE_SANDBOX_PASS_11_OF_11_PENDING_PACKAGED_REPO_CI",
+  "tolerance_policy": {
+    "description": "Exact string, boolean, integer, and dictionary equality for conceptual structural classifications and discrete graph summaries.",
+    "abs_tol": 0.0,
+    "rel_tol": 0.0
+  },
+  "cases": [
+    {
+      "id": "NSTR_01",
+      "category": "normal",
+      "function": "classify_neuron_morphology",
+      "input": {"dendrite_roots": 4, "axon_count": 1, "fused_stem": false},
+      "expected": "multipolar",
+      "analytical_reference": "A neuron with >=2 primary dendritic trunks and 1 axon (e.g., spinal motor or cortical pyramidal neuron) belongs to the multipolar structural class.",
+      "abs_tol": 0.0,
+      "rel_tol": 0.0
+    },
+    {
+      "id": "NSTR_02",
+      "category": "normal",
+      "function": "classify_neuron_morphology",
+      "input": {"dendrite_roots": 1, "axon_count": 1, "fused_stem": false},
+      "expected": "bipolar",
+      "analytical_reference": "One primary dendrite and one primary axon extending from opposite somatic poles defines a bipolar neuron (e.g., retinal bipolar cell).",
+      "abs_tol": 0.0,
+      "rel_tol": 0.0
+    },
+    {
+      "id": "NSTR_03",
+      "category": "boundary",
+      "function": "classify_neuron_morphology",
+      "input": {"dendrite_roots": 0, "axon_count": 1, "fused_stem": true},
+      "expected": "pseudounipolar",
+      "analytical_reference": "A single fused stem bifurcating into peripheral and central axonal processes (0 somatic dendritic roots, 1 fused axonal stem) defines a pseudounipolar sensory neuron (e.g., mammalian DRG neuron).",
+      "abs_tol": 0.0,
+      "rel_tol": 0.0
+    },
+    {
+      "id": "NSTR_04",
+      "category": "boundary",
+      "function": "classify_neuron_morphology",
+      "input": {"dendrite_roots": 3, "axon_count": 0, "fused_stem": false},
+      "expected": "anaxonic",
+      "analytical_reference": "Neurons with dendritic processes and no canonical axon (e.g., many retinal amacrine cells) are classified as anaxonic, illustrating that not every neuron possesses an axon.",
+      "abs_tol": 0.0,
+      "rel_tol": 0.0
+    },
+    {
+      "id": "NSTR_05",
+      "category": "invalid",
+      "function": "classify_neuron_morphology",
+      "input": {"dendrite_roots": 0, "axon_count": 0, "fused_stem": false},
+      "expected_exception": "ValueError",
+      "analytical_reference": "A topology with zero dendrites and zero axons has no neurites and is rejected as an invalid neuron schematic.",
+      "abs_tol": 0.0,
+      "rel_tol": 0.0
+    },
+    {
+      "id": "NSTR_06",
+      "category": "invalid",
+      "function": "classify_neuron_morphology",
+      "input": {"dendrite_roots": true, "axon_count": 1, "fused_stem": false},
+      "expected_exception": "TypeError",
+      "analytical_reference": "Boolean values must be rejected where integer neurite counts are required.",
+      "abs_tol": 0.0,
+      "rel_tol": 0.0
+    },
+    {
+      "id": "NSTR_07",
+      "category": "conceptual_consistency",
+      "function": "validate_compartment_pathway",
+      "input": {
+        "compartments": ["dendrite", "soma", "axon_initial_segment", "axon", "node_of_ranvier", "axon_terminal"],
+        "myelinated": true
+      },
+      "expected": {
+        "is_canonical_order": true,
+        "includes_ais": true,
+        "compartment_count": 6,
+        "sequence": ["dendrite", "soma", "axon_initial_segment", "axon", "node_of_ranvier", "axon_terminal"]
+      },
+      "analytical_reference": "Canonical anterograde polarity in a myelinated multipolar neuron progresses monotonically from dendrite -> soma -> AIS -> axon/node of Ranvier -> axon terminal.",
+      "abs_tol": 0.0,
+      "rel_tol": 0.0
+    },
+    {
+      "id": "NSTR_08",
+      "category": "conceptual_consistency",
+      "function": "validate_compartment_pathway",
+      "input": {
+        "compartments": ["axon_terminal", "soma", "dendrite"],
+        "myelinated": false
+      },
+      "expected": {
+        "is_canonical_order": false,
+        "includes_ais": false,
+        "compartment_count": 3,
+        "sequence": ["axon_terminal", "soma", "dendrite"]
+      },
+      "analytical_reference": "Reversed ordering (terminal -> soma -> dendrite) has non-monotonic compartment ranks and therefore evaluates is_canonical_order as False.",
+      "abs_tol": 0.0,
+      "rel_tol": 0.0
+    },
+    {
+      "id": "NSTR_09",
+      "category": "invalid",
+      "function": "validate_compartment_pathway",
+      "input": {
+        "compartments": ["soma", "node_of_ranvier"],
+        "myelinated": false
+      },
+      "expected_exception": "ValueError",
+      "analytical_reference": "Nodes of Ranvier are myelin-sheath gaps and cannot appear in an unmyelinated axon schematic.",
+      "abs_tol": 0.0,
+      "rel_tol": 0.0
+    },
+    {
+      "id": "NSTR_10",
+      "category": "conceptual_consistency",
+      "function": "match_myelinating_glia",
+      "input": {"nervous_system_division": "CNS"},
+      "expected": {
+        "division": "CNS",
+        "glia_type": "oligodendrocyte",
+        "wrapping_pattern": "multiple_internodes_across_one_or_more_axons",
+        "gap_structure": "node_of_ranvier"
+      },
+      "analytical_reference": "In vertebrate central nervous systems, oligodendrocytes form myelin sheaths across multiple internodal segments, whereas Schwann cells myelinate single PNS internodes.",
+      "abs_tol": 0.0,
+      "rel_tol": 0.0
+    },
+    {
+      "id": "NSTR_11",
+      "category": "normal",
+      "function": "summarize_synthetic_compartment_graph",
+      "input": {
+        "nodes": ["dendrite_A", "dendrite_B", "soma", "ais", "terminal"],
+        "directed_edges": [
+          ["dendrite_A", "soma"],
+          ["dendrite_B", "soma"],
+          ["soma", "ais"],
+          ["ais", "terminal"]
+        ]
+      },
+      "expected": {
+        "node_count": 5,
+        "edge_count": 4,
+        "in_degrees": {"dendrite_A": 0, "dendrite_B": 0, "soma": 2, "ais": 1, "terminal": 1},
+        "out_degrees": {"dendrite_A": 1, "dendrite_B": 1, "soma": 1, "ais": 1, "terminal": 0},
+        "root_nodes": ["dendrite_A", "dendrite_B"],
+        "terminal_nodes": ["terminal"]
+      },
+      "analytical_reference": "By direct edge enumeration: 5 nodes, 4 edges; soma receives 2 dendritic inputs (in-degree 2, out-degree 1); dendrite_A and dendrite_B have in-degree 0; terminal has out-degree 0.",
+      "abs_tol": 0.0,
+      "rel_tol": 0.0
+    }
+  ]
+}

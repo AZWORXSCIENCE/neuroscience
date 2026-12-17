@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.2.0",
+  "id": "neuroscience.fundamentals.synapses",
+  "title": "Synapses",
+  "domain": "neuroscience",
+  "level": "beginner",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "neuroscience.fundamentals.neuron-structure",
+    "neuroscience.fundamentals.membrane-potential"
+  ],
+  "learning_objectives": [
+    "Define biological synapses and compare the ultrastructure, transmission speed, directionality, and functional roles of chemical and electrical (gap-junction) synapses.",
+    "Describe the conceptual sequence of chemical neurotransmission, including Ca2+-triggered quantal vesicle fusion, cleft diffusion, receptor binding, postsynaptic conductance or second-messenger signaling, and transmitter clearance.",
+    "Explain why neurotransmitter effects (excitatory, hyperpolarizing-inhibitory, or shunting-inhibitory) depend on postsynaptic receptor subtype and ionic reversal potentials rather than fixed labels or single emotions.",
+    "Distinguish spatial summation and temporal summation in synaptic integration and evaluate the conceptual link to dimensionless linear weighted-sum and leaky decay models.",
+    "Identify key biological phenomena omitted by static weighted-sum abstractions, including stochastic quantal variability, synaptic delay, shunting inhibition, dendritic cable filtering, and active dendritic nonlinearities."
+  ],
+  "assumptions": [
+    "Synthetic weighted-sum and discrete-time leaky summation models use dimensionless abstract quantities and are pedagogical illustrations rather than directly measured biological synaptic conductances or voltages.",
+    "The idealized ohmic synaptic current expression I_syn = g_syn(t)(V_m - E_rev) assumes a single-compartment isopotential postsynaptic patch with constant reversal potential E_rev.",
+    "Elementary mean quantal content m = N * p_r assumes uniform, independent vesicular release sites with identical release probability p_r.",
+    "Educational coverage excludes pharmacological drug selection, receptor-targeting protocols, and experimental stimulation procedures."
+  ],
+  "equations": [
+    {
+      "latex": "S = \\sum_{i=1}^{n} w_i x_i",
+      "symbols": [
+        {"symbol": "S", "meaning": "Abstract dimensionless spatial synaptic sum", "unit": "dimensionless"},
+        {"symbol": "w_i", "meaning": "Synthetic signed connection weight for input i", "unit": "dimensionless"},
+        {"symbol": "x_i", "meaning": "Synthetic presynaptic activity level for input i", "unit": "dimensionless"},
+        {"symbol": "n", "meaning": "Number of modeled synaptic inputs", "unit": "dimensionless"}
+      ]
+    },
+    {
+      "latex": "u_t = \\lambda u_{t-1} + I_t, \\quad \\lambda = e^{-\\Delta t / \\tau_m} \\in [0, 1)",
+      "symbols": [
+        {"symbol": "u_t", "meaning": "Abstract postsynaptic state at discrete step t", "unit": "dimensionless"},
+        {"symbol": "\\lambda", "meaning": "Passive exponential decay factor per step", "unit": "dimensionless"},
+        {"symbol": "I_t", "meaning": "Synthetic synaptic input contribution at step t", "unit": "dimensionless"},
+        {"symbol": "\\Delta t", "meaning": "Discrete time step", "unit": "s"},
+        {"symbol": "\\tau_m", "meaning": "Passive membrane time constant", "unit": "s"}
+      ]
+    },
+    {
+      "latex": "I_{\\mathrm{syn}} = g_{\\mathrm{syn}}(t)\\left(V_m - E_{\\mathrm{rev}}\\right)",
+      "symbols": [
+        {"symbol": "I_{\\mathrm{syn}}", "meaning": "Idealized postsynaptic ionic current", "unit": "A"},
+        {"symbol": "g_{\\mathrm{syn}}(t)", "meaning": "Time-varying synaptic conductance", "unit": "S"},
+        {"symbol": "V_m", "meaning": "Postsynaptic membrane potential", "unit": "V"},
+        {"symbol": "E_{\\mathrm{rev}}", "meaning": "Synaptic reversal potential", "unit": "V"}
+      ]
+    },
+    {
+      "latex": "m = N p_r",
+      "symbols": [
+        {"symbol": "m", "meaning": "Mean quantal content released per presynaptic impulse", "unit": "dimensionless (quanta)"},
+        {"symbol": "N", "meaning": "Number of functional vesicular release sites", "unit": "dimensionless"},
+        {"symbol": "p_r", "meaning": "Per-site vesicular release probability", "unit": "dimensionless"}
+      ]
+    }
+  ],
+  "references": [
+    "kandel2021principles",
+    "purves2001neuroscience",
+    "augustine2023neuroscience",
+    "bear2016exploring",
+    "dayan2001theoretical",
+    "gerstner2014neuronal",
+    "sfn2018brainfacts",
+    "harris2012synapticenergy",
+    "delcastillo1954quantal",
+    "sudhof2013release",
+    "pereda2014electrical",
+    "benari2002gaba",
+    "vaaga2014dual",
+    "magee2000dendritic",
+    "stuart2015dendritic"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "AI-assisted draft synthesis; independent human scientific review and formal rights clearance remain deferred.",
+      "Static weighted sums neglect conductance-based shunting, voltage-dependent NMDA nonlinearity, dendritic attenuation, vesicle depletion, and metabotropic modulation.",
+      "Strictly nonclinical; excludes pharmacological interventions, receptor manipulation, and laboratory stimulation methods."
+    ]
+  },
+  "evidence": [
+    "evidence.md"
+  ]
+}

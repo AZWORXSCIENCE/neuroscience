@@ -1,0 +1,132 @@
+{
+  "concept_id": "neuroscience.fundamentals.neural-signaling",
+  "version": "0.1.0",
+  "execution_status": "PROTOTYPE_SANDBOX_PASS_12_OF_12_PENDING_PACKAGED_REPO_CI",
+  "tolerance_policy": {
+    "description": "Exact integer/list matching for binary spike trains and indices; abs_tol=1e-12, rel_tol=1e-12 for exact floating-point LIF/ISI/cable calculations.",
+    "abs_tol": 1e-12,
+    "rel_tol": 1e-12
+  },
+  "cases": [
+    {
+      "id": "NSIG_01",
+      "category": "normal",
+      "function": "simulate_dimensionless_lif",
+      "input": {"inputs": [0.4, 0.0, 0.0], "decay": 0.5, "threshold": 1.0, "v_rest": 0.0, "v_reset": 0.0, "refractory_steps": 0},
+      "expected": {"potentials": [0.4, 0.2, 0.1], "spikes": [0, 0, 0], "spike_count": 0, "firing_rate_per_step": 0.0},
+      "analytical_reference": "Subthreshold input 0.4 < 1.0 decays geometrically by factor 0.5: 0.4 -> 0.2 -> 0.1 with 0 spikes.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "NSIG_02",
+      "category": "normal",
+      "function": "simulate_dimensionless_lif",
+      "input": {"inputs": [0.6, 0.6, 0.6, 0.6], "decay": 0.5, "threshold": 1.0, "v_rest": 0.0, "v_reset": 0.0, "refractory_steps": 0},
+      "expected": {"potentials": [0.6, 0.9, 0.0, 0.6], "spikes": [0, 0, 1, 0], "spike_count": 1, "firing_rate_per_step": 0.25},
+      "analytical_reference": "Hand trace: t=1: 0.6; t=2: 0.5*0.6+0.6=0.9; t=3: 0.5*0.9+0.6=1.05 >= 1.0 -> spike=1, reset to 0.0; t=4: 0.5*0+0.6=0.6. Rate = 1/4 = 0.25.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "NSIG_03",
+      "category": "boundary",
+      "function": "simulate_dimensionless_lif",
+      "input": {"inputs": [1.5, 1.5, 1.5, 1.5, 1.5], "decay": 0.5, "threshold": 1.0, "v_rest": 0.0, "v_reset": 0.0, "refractory_steps": 2},
+      "expected": {"potentials": [0.0, 0.0, 0.0, 0.0, 0.0], "spikes": [1, 0, 0, 1, 0], "spike_count": 2, "firing_rate_per_step": 0.4},
+      "analytical_reference": "With refractory_steps=2, spike at t=1 forces absolute refractory silence at t=2 and t=3 despite suprathreshold drive 1.5; next spike fires at t=4, followed by silence at t=5.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "NSIG_04",
+      "category": "boundary",
+      "function": "simulate_dimensionless_lif",
+      "input": {"inputs": [1.0], "decay": 0.5, "threshold": 1.0, "v_rest": 0.0, "v_reset": 0.0, "refractory_steps": 0},
+      "expected": {"potentials": [0.0], "spikes": [1], "spike_count": 1, "firing_rate_per_step": 1.0},
+      "analytical_reference": "Boundary threshold condition v_cand == threshold (1.0 >= 1.0) triggers spike=1 and resets membrane state to v_reset=0.0.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "NSIG_05",
+      "category": "normal",
+      "function": "compute_firing_rate_and_isis",
+      "input": {"spikes": [0, 1, 0, 0, 1, 0, 1], "step_duration_s": 0.01},
+      "expected": {"spike_count": 3, "firing_rate_hz": 42.857142857142854, "spike_indices": [1, 4, 6], "isis_s": [0.03, 0.02]},
+      "analytical_reference": "3 spikes at indices 1, 4, 6 over total window 7 * 0.01 s = 0.07 s -> rate = 3/0.07 Hz = 42.857142857142854 Hz; ISIs = (4-1)*0.01 = 0.03 s and (6-4)*0.01 = 0.02 s.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "NSIG_06",
+      "category": "degenerate",
+      "function": "compute_firing_rate_and_isis",
+      "input": {"spikes": [0, 0, 0, 0], "step_duration_s": 0.01},
+      "expected": {"spike_count": 0, "firing_rate_hz": 0.0, "spike_indices": [], "isis_s": []},
+      "analytical_reference": "A silent spike train has 0 spikes, 0.0 Hz rate, empty spike_indices, and empty ISIs.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "NSIG_07",
+      "category": "conceptual_consistency",
+      "function": "compare_graded_vs_threshold_response",
+      "input": {"amplitudes": [0.2, 0.9, 1.0, 2.5], "threshold": 1.0, "fixed_spike_amplitude": 1.0},
+      "expected": {"graded": [0.2, 0.9, 1.0, 2.5], "all_or_none": [0.0, 0.0, 1.0, 1.0]},
+      "analytical_reference": "Graded responses scale proportionally with stimulus (0.2, 0.9, 1.0, 2.5), whereas idealized all-or-none responses emit 0 below threshold (1.0) and a constant amplitude (1.0) at or above threshold.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "NSIG_08",
+      "category": "normal",
+      "function": "passive_length_constant",
+      "input": {"r_m_ohm_m": 16.0, "r_a_ohm_per_m": 4.0},
+      "expected": 2.0,
+      "analytical_reference": "lambda_c = sqrt(r_m / r_a) = sqrt(16 / 4) = sqrt(4) = 2.0 m.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "NSIG_09",
+      "category": "invariant",
+      "function": "passive_length_constant",
+      "input": {"r_m_ohm_m": 64.0, "r_a_ohm_per_m": 4.0},
+      "expected": 4.0,
+      "analytical_reference": "Quadrupling membrane resistance r_m (16 -> 64 ohm*m, analogous to myelin insulation) exactly doubles the passive length constant (2.0 -> 4.0 m).",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "NSIG_10",
+      "category": "invalid",
+      "function": "simulate_dimensionless_lif",
+      "input": {"inputs": [0.5], "decay": 1.0, "threshold": 1.0},
+      "expected_exception": "ValueError",
+      "analytical_reference": "A leaky membrane model requires decay in [0, 1); decay = 1.0 violates strict leakage.",
+      "abs_tol": 0.0,
+      "rel_tol": 0.0
+    },
+    {
+      "id": "NSIG_11",
+      "category": "invalid",
+      "function": "simulate_dimensionless_lif",
+      "input": {"inputs": [0.5], "decay": 0.5, "threshold": 1.0, "v_reset": 1.2},
+      "expected_exception": "ValueError",
+      "analytical_reference": "Reset potential v_reset must be strictly less than firing threshold.",
+      "abs_tol": 0.0,
+      "rel_tol": 0.0
+    },
+    {
+      "id": "NSIG_12",
+      "category": "invalid",
+      "function": "compute_firing_rate_and_isis",
+      "input": {"spikes": [0, 2, 1], "step_duration_s": 0.01},
+      "expected_exception": "ValueError",
+      "analytical_reference": "Discrete binary spike trains accept only 0 or 1 events per bin; value 2 is invalid.",
+      "abs_tol": 0.0,
+      "rel_tol": 0.0
+    }
+  ]
+}

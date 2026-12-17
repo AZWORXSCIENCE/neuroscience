@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.2.0",
+  "id": "neuroscience.fundamentals.neuron-structure",
+  "title": "Neuron Structure",
+  "domain": "neuroscience",
+  "level": "beginner",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "biology.cell.cell-structure"
+  ],
+  "learning_objectives": [
+    "Define neurons as structurally polarized, electrically excitable specialized eukaryotic cells built upon conserved cellular organelles.",
+    "Identify major neuronal compartments (soma, nucleus, dendrites, axon initial segment, axon, myelin sheath, nodes of Ranvier, axon terminals) and relate their cytoskeletal and membrane specializations to biological function.",
+    "Distinguish major glial cell classes in the central and peripheral nervous systems (astrocytes, oligodendrocytes, microglia, Schwann cells) and summarize their structural, metabolic, and homeostatic roles.",
+    "Classify neuronal structural diversity (unipolar, pseudounipolar, bipolar, multipolar, anaxonic) and functional categories (sensory, motor, interneurons) without assuming a single universal neuron anatomy.",
+    "Explain neuronal metabolic maintenance demands and articulate why biological neurons cannot be reduced to simplified diagrams or artificial point-neuron computational units."
+  ],
+  "assumptions": [
+    "Neurons obey general eukaryotic cell biology principles, including phospholipid bilayer compartmentalization, nuclear gene expression, organelle trafficking, and ATP-dependent homeostasis.",
+    "Canonical multipolar compartment ordering (dendrite -> soma -> axon initial segment -> axon -> axon terminal) is an educational reference frame that admits important biological exceptions such as anaxonic and pseudounipolar neurons.",
+    "Computational examples in this package represent abstract topological classifications rather than empirical morphometric laws or clinical neuroanatomy."
+  ],
+  "equations": [],
+  "references": [
+    "kandel2021principles",
+    "purves2001neuroscience",
+    "augustine2023neuroscience",
+    "bear2016exploring",
+    "alberts2002mboc",
+    "alberts2022mboc7",
+    "ninds2025neuron",
+    "sfn2018brainfacts",
+    "mitocw901",
+    "leterrier2018ais",
+    "kapitein2015microtubule",
+    "rasband2021nodes",
+    "allen2018glia",
+    "zeng2017celltypes",
+    "attwell2001energy",
+    "harris2012synapticenergy",
+    "beniaguev2021single",
+    "stuart2015dendritic"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "AI-assisted draft synthesis; independent human scientific review and formal rights clearance remain deferred.",
+      "Qualitative structural taxonomy and synthetic compartment-graph helpers do not model three-dimensional ultrastructure, axonal transport kinetics, or clinical neuropathology.",
+      "Generalized vertebrate examples do not exhaust invertebrate or species-specific neuronal morphologies."
+    ]
+  },
+  "evidence": [
+    "evidence.md"
+  ]
+}

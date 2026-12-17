@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.2.0",
+  "id": "neuroscience.fundamentals.neuroplasticity",
+  "title": "Neuroplasticity",
+  "domain": "neuroscience",
+  "level": "intermediate",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "neuroscience.fundamentals.neural-networks",
+    "neuroscience.fundamentals.synapses"
+  ],
+  "learning_objectives": [
+    "Define neuroplasticity and distinguish synaptic, structural, functional, developmental, short-term, long-term, and homeostatic forms of neural adaptation.",
+    "Describe long-term potentiation (LTP), long-term depression (LTD), and homeostatic synaptic scaling at a conceptual cellular level without experimental stimulation protocols.",
+    "Explain the mathematical formulation of Hebbian correlation learning, why unconstrained Hebbian updates diverge without bound, and how bounded leaky clipping, Oja's normalization rule, and multiplicative homeostatic scaling stabilize synthetic weights.",
+    "Distinguish neuroplasticity from neurogenesis and accurately represent current scientific uncertainty surrounding adult human hippocampal neurogenesis.",
+    "Critically evaluate the biological limits of neuroplasticity, the stability-plasticity trade-off, why mathematical learning rules do not equate to complete theories of biological learning and memory, and major open questions in the field."
+  ],
+  "assumptions": [
+    "Mathematical plasticity rules (bounded leaky Hebbian update, Oja's rule, multiplicative homeostatic scaling) operate on dimensionless synthetic scalar weights and firing activities as idealized abstractions.",
+    "LTP and LTD are presented conceptually as activity-dependent bidirectional changes in synaptic efficacy; no experimental induction or stimulation parameters are specified.",
+    "Homeostatic scaling is modeled as a bounded proportional multiplier preserving relative weight ratios, abstracting away complex molecular cascades and synapse-class specificity.",
+    "Strictly nonclinical educational content; excludes brain-training prescriptions, clinical rehabilitation claims, pharmacological enhancers, and animal or human experimental protocols."
+  ],
+  "equations": [
+    {
+      "latex": "\\Delta w_i = \\eta\\, x_i\\, y",
+      "symbols": [
+        {"symbol": "\\Delta w_i", "meaning": "Unconstrained Hebbian weight increment (shown to demonstrate runaway instability)", "unit": "dimensionless"},
+        {"symbol": "\\eta", "meaning": "Non-negative plasticity learning-rate parameter", "unit": "dimensionless"},
+        {"symbol": "x_i", "meaning": "Synthetic presynaptic activity level", "unit": "dimensionless"},
+        {"symbol": "y", "meaning": "Synthetic postsynaptic activity level", "unit": "dimensionless"}
+      ]
+    },
+    {
+      "latex": "w_i(t+1) = \\mathrm{clip}\\!\\left((1 - \\gamma)\\, w_i(t) + \\eta\\, x_i(t)\\, y(t),\\; w_{\\min},\\; w_{\\max}\\right)",
+      "symbols": [
+        {"symbol": "w_i(t)", "meaning": "Synthetic synaptic weight i at discrete step t", "unit": "dimensionless"},
+        {"symbol": "\\gamma", "meaning": "Weight decay fraction in [0, 1]", "unit": "dimensionless"},
+        {"symbol": "\\eta", "meaning": "Non-negative learning rate", "unit": "dimensionless"},
+        {"symbol": "w_{\\min}, w_{\\max}", "meaning": "Lower and upper weight clipping bounds", "unit": "dimensionless"}
+      ]
+    },
+    {
+      "latex": "\\Delta w_i = \\eta\\left(x_i y - y^2 w_i\\right), \\quad y = \\sum_{j=1}^{n} w_j x_j",
+      "symbols": [
+        {"symbol": "\\Delta w_i", "meaning": "Oja's normalized Hebbian weight update", "unit": "dimensionless"},
+        {"symbol": "\\eta", "meaning": "Small positive learning rate", "unit": "dimensionless"},
+        {"symbol": "x_i", "meaning": "Synthetic presynaptic input i", "unit": "dimensionless"},
+        {"symbol": "y", "meaning": "Linear postsynaptic response", "unit": "dimensionless"},
+        {"symbol": "w_i", "meaning": "Synthetic weight i", "unit": "dimensionless"}
+      ]
+    },
+    {
+      "latex": "w_i' = s\\, w_i, \\quad s = \\mathrm{clip}\\!\\left(\\frac{r_{\\mathrm{target}}}{r_{\\mathrm{observed}}},\\; s_{\\min},\\; s_{\\max}\\right)",
+      "symbols": [
+        {"symbol": "w_i'", "meaning": "Homeostatically scaled synthetic synaptic weight i", "unit": "dimensionless"},
+        {"symbol": "s", "meaning": "Bounded multiplicative homeostatic scaling factor", "unit": "dimensionless"},
+        {"symbol": "r_{\\mathrm{target}}, r_{\\mathrm{observed}}", "meaning": "Target and observed mean firing rates", "unit": "Hz (or dimensionless rate units)"},
+        {"symbol": "s_{\\min}, s_{\\max}", "meaning": "Positive lower and upper scaling bounds", "unit": "dimensionless"}
+      ]
+    }
+  ],
+  "references": [
+    "kandel2021principles",
+    "purves2001neuroscience",
+    "augustine2023neuroscience",
+    "bear2016exploring",
+    "dayan2001theoretical",
+    "gerstner2014neuronal",
+    "ninds2025neuron",
+    "sfn2018brainfacts",
+    "zador2019critique",
+    "hebb1949organization",
+    "bliss1973ltp",
+    "dudek1992ltd",
+    "turrigiano2012homeostatic",
+    "oja1982simplified",
+    "citri2008synaptic",
+    "holtmaat2009structural",
+    "hensch2005critical",
+    "sorrells2018neurogenesis",
+    "boldrini2018neurogenesis",
+    "kempermann2018neurogenesis"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "AI-assisted draft synthesis; independent human scientific review and formal rights clearance remain deferred.",
+      "Simplified rate-based Hebbian, Oja, and multiplicative scaling equations omit spike-timing dependence (STDP), intracellular Ca2+/kinase/phosphatase cascades, structural spine turnover, neuromodulatory gating, and glial signaling.",
+      "Does not provide personalized brain-training regimens, clinical interventions, or experimental plasticity induction protocols."
+    ]
+  },
+  "evidence": [
+    "evidence.md"
+  ]
+}

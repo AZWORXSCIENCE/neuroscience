@@ -1,0 +1,176 @@
+{
+  "concept_id": "neuroscience.fundamentals.neuroplasticity",
+  "version": "0.1.0",
+  "execution_status": "PROTOTYPE_SANDBOX_PASS_12_OF_12_PENDING_PACKAGED_REPO_CI",
+  "tolerance_policy": {
+    "description": "Exact hand-computed decimal arithmetic verified to abs_tol=1e-12, rel_tol=1e-12 for bounded Hebbian updates, Oja rule steps, and multiplicative homeostatic scaling.",
+    "abs_tol": 1e-12,
+    "rel_tol": 1e-12
+  },
+  "cases": [
+    {
+      "id": "NPLA_01",
+      "category": "normal",
+      "function": "bounded_hebbian_step",
+      "input": {
+        "weights": [0.5, 0.5],
+        "pre_activity": [1.0, 0.0],
+        "post_activity": 1.0,
+        "learning_rate": 0.2,
+        "decay_rate": 0.1,
+        "w_min": 0.0,
+        "w_max": 1.0
+      },
+      "expected": [0.65, 0.45],
+      "analytical_reference": "Hand calculation: w0' = 0.9*0.5 + 0.2*(1*1) = 0.45 + 0.20 = 0.65; w1' = 0.9*0.5 + 0.2*(0*1) = 0.45. Both lie within [0, 1].",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "NPLA_02",
+      "category": "boundary",
+      "function": "bounded_hebbian_step",
+      "input": {
+        "weights": [0.9],
+        "pre_activity": [1.0],
+        "post_activity": 1.0,
+        "learning_rate": 0.5,
+        "decay_rate": 0.0,
+        "w_min": 0.0,
+        "w_max": 1.0
+      },
+      "expected": [1.0],
+      "analytical_reference": "Unclipped update 0.9 + 0.5 = 1.4 exceeds w_max = 1.0 and is bounded cleanly at 1.0, preventing runaway weight growth.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "NPLA_03",
+      "category": "boundary",
+      "function": "bounded_hebbian_step",
+      "input": {
+        "weights": [0.1],
+        "pre_activity": [1.0],
+        "post_activity": -1.0,
+        "learning_rate": 0.5,
+        "decay_rate": 0.0,
+        "w_min": 0.0,
+        "w_max": 1.0
+      },
+      "expected": [0.0],
+      "analytical_reference": "Unclipped update 0.1 - 0.5 = -0.4 falls below w_min = 0.0 and is clipped at 0.0.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "NPLA_04",
+      "category": "degenerate",
+      "function": "bounded_hebbian_step",
+      "input": {
+        "weights": [0.25, 0.75],
+        "pre_activity": [1.0, 1.0],
+        "post_activity": 1.0,
+        "learning_rate": 0.0,
+        "decay_rate": 0.0,
+        "w_min": 0.0,
+        "w_max": 1.0
+      },
+      "expected": [0.25, 0.75],
+      "analytical_reference": "With learning_rate = 0 and decay_rate = 0, w(t+1) = w(t) identically.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "NPLA_05",
+      "category": "normal",
+      "function": "simulate_bounded_hebbian_network",
+      "input": {
+        "initial_weights": [0.6, 0.2],
+        "pre_sequence": [[1.0, 0.0], [1.0, 0.0]],
+        "threshold": 0.5,
+        "learning_rate": 0.2,
+        "decay_rate": 0.1,
+        "w_min": 0.0,
+        "w_max": 1.0
+      },
+      "expected": {
+        "weight_history": [[0.6, 0.2], [0.74, 0.18], [0.866, 0.162]],
+        "post_outputs": [1.0, 1.0],
+        "final_weights": [0.866, 0.162]
+      },
+      "analytical_reference": "Step 1: h=0.6>=0.5 -> y=1; w=[0.9*0.6+0.2, 0.9*0.2]=[0.74, 0.18]. Step 2: h=0.74>=0.5 -> y=1; w=[0.9*0.74+0.2, 0.9*0.18]=[0.866, 0.162].",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "NPLA_06",
+      "category": "normal",
+      "function": "oja_hebbian_step",
+      "input": {"weights": [0.5, 0.5], "pre_activity": [1.0, 0.0], "learning_rate": 0.1},
+      "expected": [0.5375, 0.4875],
+      "analytical_reference": "y = 0.5*1 + 0.5*0 = 0.5; y^2 = 0.25. w0' = 0.5 + 0.1*(1*0.5 - 0.25*0.5) = 0.5 + 0.0375 = 0.5375; w1' = 0.5 + 0.1*(0 - 0.25*0.5) = 0.5 - 0.0125 = 0.4875.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "NPLA_07",
+      "category": "invariant",
+      "function": "oja_hebbian_step",
+      "input": {"weights": [1.0, 0.0], "pre_activity": [1.0, 0.0], "learning_rate": 0.1},
+      "expected": [1.0, 0.0],
+      "analytical_reference": "At aligned unit-norm fixed point w=[1,0], x=[1,0]: y=1, x_i*y - y^2*w_i = [1-1, 0-0] = [0, 0], so w remains invariant at [1.0, 0.0].",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "NPLA_08",
+      "category": "normal",
+      "function": "multiplicative_homeostatic_scaling",
+      "input": {"weights": [0.2, 0.4], "observed_rate": 2.0, "target_rate": 4.0, "min_scale": 0.5, "max_scale": 2.0},
+      "expected": {"scale_factor": 2.0, "scaled_weights": [0.4, 0.8]},
+      "analytical_reference": "scale_factor = 4.0/2.0 = 2.0 (within [0.5, 2.0]); scaled weights [0.4, 0.8] preserve exact relative ratio 0.4/0.8 = 0.2/0.4 = 0.5.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "NPLA_09",
+      "category": "boundary",
+      "function": "multiplicative_homeostatic_scaling",
+      "input": {"weights": [0.3, 0.6], "observed_rate": 10.0, "target_rate": 2.0, "min_scale": 0.5, "max_scale": 2.0},
+      "expected": {"scale_factor": 0.5, "scaled_weights": [0.15, 0.3]},
+      "analytical_reference": "Raw scale ratio 2.0/10.0 = 0.2 is clamped at min_scale = 0.5, scaling weights proportionally to [0.15, 0.30].",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "NPLA_10",
+      "category": "invalid",
+      "function": "bounded_hebbian_step",
+      "input": {"weights": [0.5], "pre_activity": [1.0], "post_activity": 1.0, "learning_rate": -0.1},
+      "expected_exception": "ValueError",
+      "analytical_reference": "Negative learning_rate violates the non-negativity constraint on the Hebbian plasticity coefficient.",
+      "abs_tol": 0.0,
+      "rel_tol": 0.0
+    },
+    {
+      "id": "NPLA_11",
+      "category": "invalid",
+      "function": "bounded_hebbian_step",
+      "input": {"weights": [0.5], "pre_activity": [1.0], "post_activity": 1.0, "learning_rate": 0.1, "w_min": 1.0, "w_max": 0.5},
+      "expected_exception": "ValueError",
+      "analytical_reference": "Weight clipping bounds require w_min <= w_max.",
+      "abs_tol": 0.0,
+      "rel_tol": 0.0
+    },
+    {
+      "id": "NPLA_12",
+      "category": "invalid",
+      "function": "multiplicative_homeostatic_scaling",
+      "input": {"weights": [0.5], "observed_rate": 0.0, "target_rate": 2.0},
+      "expected_exception": "ValueError",
+      "analytical_reference": "observed_rate = 0.0 causes division by zero in target_rate / observed_rate and must raise ValueError.",
+      "abs_tol": 0.0,
+      "rel_tol": 0.0
+    }
+  ]
+}

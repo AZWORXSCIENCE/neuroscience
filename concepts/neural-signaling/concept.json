@@ -1,0 +1,97 @@
+{
+  "schema_version": "1.2.0",
+  "id": "neuroscience.fundamentals.neural-signaling",
+  "title": "Neural Signaling",
+  "domain": "neuroscience",
+  "level": "intermediate",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "neuroscience.fundamentals.membrane-potential",
+    "neuroscience.fundamentals.synapses"
+  ],
+  "learning_objectives": [
+    "Distinguish local decremental graded potentials from regenerative propagated action potentials and explain the conceptual roles of threshold, depolarization, repolarization, afterhyperpolarization, and absolute versus relative refractory periods.",
+    "Explain qualitatively how voltage-dependent Na+ and K+ channel kinetics produce regenerative action potentials and why active axonal conduction differs fundamentally from electron drift in metallic wires.",
+    "Explain how myelination increases transverse membrane resistance and reduces membrane capacitance to enable saltatory conduction across nodes of Ranvier while conserving metabolic energy.",
+    "Differentiate signal amplitude from firing frequency (rate coding) and temporal spike patterns, and recognize biological sources of trial-to-trial neural variability.",
+    "Compare conceptual Hodgkin-Huxley conductance-based equations with a dimensionless discrete-time leaky integrate-and-fire (LIF) abstraction and state which physiological mechanisms the simplified model omits."
+  ],
+  "assumptions": [
+    "The dimensionless discrete-time LIF model replaces continuous voltage-gated channel kinetics and action potential waveforms with a fixed firing threshold, instantaneous spike emission, reset state, and discrete absolute refractory counter.",
+    "All-or-none spike stereotypy holds as an idealization under constant ionic gradients, uniform membrane properties, and low firing rates; real mammalian central neurons display waveform modulation across bursts and cell types.",
+    "The Hodgkin-Huxley single-compartment equation represents a spatially uniform space-clamped membrane patch (originally fitted to Loligo squid giant axon) and does not capture the >12 voltage-gated channel families of mammalian central neurons.",
+    "The passive cable length constant lambda_c = sqrt(r_m / r_a) assumes a uniform, passive cylindrical fiber at steady state.",
+    "No real stimulation parameters, electrode procedures, or biological interventions are provided."
+  ],
+  "equations": [
+    {
+      "latex": "C_m \\frac{dV_m}{dt} = I_{\\mathrm{ext}} - g_{\\mathrm{Na}}(V_m,t)(V_m - E_{\\mathrm{Na}}) - g_{\\mathrm{K}}(V_m,t)(V_m - E_{\\mathrm{K}}) - g_L(V_m - E_L)",
+      "symbols": [
+        {"symbol": "C_m", "meaning": "Membrane capacitance", "unit": "F"},
+        {"symbol": "V_m", "meaning": "Transmembrane potential", "unit": "V"},
+        {"symbol": "I_{\\mathrm{ext}}", "meaning": "External or synaptic input current", "unit": "A"},
+        {"symbol": "g_{\\mathrm{Na}}, g_{\\mathrm{K}}, g_L", "meaning": "Voltage-dependent Na+, K+, and passive leak conductances", "unit": "S"},
+        {"symbol": "E_{\\mathrm{Na}}, E_{\\mathrm{K}}, E_L", "meaning": "Reversal potentials for Na+, K+, and leak currents", "unit": "V"}
+      ]
+    },
+    {
+      "latex": "v_t^{\\mathrm{cand}} = v_{\\mathrm{rest}} + \\alpha(v_{t-1} - v_{\\mathrm{rest}}) + I_t; \\quad s_t = 1, v_t \\leftarrow v_{\\mathrm{reset}} \\text{ if } v_t^{\\mathrm{cand}} \\ge \\theta",
+      "symbols": [
+        {"symbol": "v_t", "meaning": "Dimensionless LIF membrane state variable at discrete step t", "unit": "dimensionless"},
+        {"symbol": "v_{\\mathrm{rest}}, v_{\\mathrm{reset}}, \\theta", "meaning": "Dimensionless resting, reset, and firing threshold levels", "unit": "dimensionless"},
+        {"symbol": "\\alpha", "meaning": "Dimensionless leak decay factor in [0, 1)", "unit": "dimensionless"},
+        {"symbol": "I_t", "meaning": "Dimensionless synthetic input drive at step t", "unit": "dimensionless"},
+        {"symbol": "s_t", "meaning": "Binary spike event indicator in {0, 1}", "unit": "dimensionless"}
+      ]
+    },
+    {
+      "latex": "r = \\frac{N_{\\mathrm{spikes}}}{T}",
+      "symbols": [
+        {"symbol": "r", "meaning": "Mean firing rate over observation window", "unit": "Hz (or spikes per step)"},
+        {"symbol": "N_{\\mathrm{spikes}}", "meaning": "Total number of discrete spike events", "unit": "dimensionless"},
+        {"symbol": "T", "meaning": "Total observation window duration", "unit": "s (or discrete steps)"}
+      ]
+    },
+    {
+      "latex": "\\lambda_c = \\sqrt{\\frac{r_m}{r_a}}",
+      "symbols": [
+        {"symbol": "\\lambda_c", "meaning": "Idealized passive electrotonic length constant", "unit": "m"},
+        {"symbol": "r_m", "meaning": "Membrane resistance per unit fiber length", "unit": "ohm m"},
+        {"symbol": "r_a", "meaning": "Intracellular axial resistance per unit fiber length", "unit": "ohm m^-1"}
+      ]
+    }
+  ],
+  "references": [
+    "kandel2021principles",
+    "purves2001neuroscience",
+    "augustine2023neuroscience",
+    "bear2016exploring",
+    "alberts2002mboc",
+    "hille2001ionchannels",
+    "dayan2001theoretical",
+    "gerstner2014neuronal",
+    "mitocw901",
+    "leterrier2018ais",
+    "rasband2021nodes",
+    "hodgkin1949katz",
+    "hodgkin1952quantitative",
+    "huxley1949saltatory",
+    "bean2007action",
+    "abbott1999lapicque",
+    "adrian1926impulses",
+    "faisal2008noise"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "AI-assisted draft synthesis; independent human scientific review and formal rights clearance remain deferred.",
+      "Dimensionless LIF models omit explicit ion-channel gating variables, spike upstroke/repolarization dynamics, relative refractory gradations, active dendritic signaling, and metabolic constraints.",
+      "Strictly nonclinical educational modeling; excludes neurostimulation protocols, electrode techniques, or clinical neurophysiology."
+    ]
+  },
+  "evidence": [
+    "evidence.md"
+  ]
+}

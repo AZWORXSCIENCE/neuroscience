@@ -1,0 +1,147 @@
+{
+  "concept_id": "neuroscience.fundamentals.membrane-potential",
+  "version": "0.1.0",
+  "execution_status": "PROTOTYPE_SANDBOX_PASS_12_OF_12_PENDING_PACKAGED_REPO_CI",
+  "tolerance_policy": {
+    "description": "Floating-point IEEE-754 double precision checks with abs_tol=1e-9 and rel_tol=1e-9 for logarithmic transcendental Nernst/GHK outputs; abs_tol=1e-12 for exact rational formulas; exact matching for discrete classifications.",
+    "abs_tol": 1e-9,
+    "rel_tol": 1e-9
+  },
+  "cases": [
+    {
+      "id": "MPOT_01",
+      "category": "degenerate",
+      "function": "nernst_potential_mv",
+      "input": {"c_out_mm": 50.0, "c_in_mm": 50.0, "valence": 1, "temperature_k": 310.15},
+      "expected": 0.0,
+      "analytical_reference": "When [ion]_out == [ion]_in, ln(50/50) = ln(1) = 0, so E_ion = 0.0 mV identically at any positive temperature and nonzero valence.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "MPOT_02",
+      "category": "normal",
+      "function": "nernst_potential_mv",
+      "input": {"c_out_mm": 100.0, "c_in_mm": 10.0, "valence": 1, "temperature_k": 298.15},
+      "expected": 59.1593496848,
+      "analytical_reference": "For a 10:1 extracellular-to-intracellular monovalent cation ratio at 298.15 K (25 C) using exact SI 2019 R and F, E = 1000*(R*T/F)*ln(10) = +59.1593496848 mV.",
+      "abs_tol": 1e-9,
+      "rel_tol": 1e-9
+    },
+    {
+      "id": "MPOT_03",
+      "category": "normal",
+      "function": "nernst_potential_mv",
+      "input": {"c_out_mm": 5.0, "c_in_mm": 140.0, "valence": 1, "temperature_k": 310.15},
+      "expected": -89.0586940367,
+      "analytical_reference": "Hypothetical K+ classroom gradient (5 mM out, 140 mM in, z=+1, T=310.15 K): E_K = 26.7266591125 * ln(1/28) = -89.0586940367 mV.",
+      "abs_tol": 1e-9,
+      "rel_tol": 1e-9
+    },
+    {
+      "id": "MPOT_04",
+      "category": "sign_convention",
+      "function": "nernst_potential_mv",
+      "input": {"c_out_mm": 110.0, "c_in_mm": 10.0, "valence": -1, "temperature_k": 310.15},
+      "expected": -64.0877295437,
+      "analytical_reference": "For monovalent anion Cl- (z=-1) with c_out/c_in = 11 at 310.15 K, dividing by z=-1 flips the sign to -26.7266591125 * ln(11) = -64.0877295437 mV.",
+      "abs_tol": 1e-9,
+      "rel_tol": 1e-9
+    },
+    {
+      "id": "MPOT_05",
+      "category": "invariant",
+      "function": "ghk_voltage_mv",
+      "input": {
+        "p_k": 1.0, "k_out_mm": 5.0, "k_in_mm": 140.0,
+        "p_na": 0.0, "na_out_mm": 145.0, "na_in_mm": 12.0,
+        "p_cl": 0.0, "cl_out_mm": 110.0, "cl_in_mm": 10.0,
+        "temperature_k": 310.15
+      },
+      "expected": -89.0586940367,
+      "analytical_reference": "When P_Na = P_Cl = 0 and P_K > 0, the GHK equation reduces identically to the Nernst equation for K+ (-89.0586940367 mV).",
+      "abs_tol": 1e-9,
+      "rel_tol": 1e-9
+    },
+    {
+      "id": "MPOT_06",
+      "category": "normal",
+      "function": "ghk_voltage_mv",
+      "input": {
+        "p_k": 1.0, "k_out_mm": 5.0, "k_in_mm": 140.0,
+        "p_na": 0.04, "na_out_mm": 145.0, "na_in_mm": 12.0,
+        "p_cl": 0.45, "cl_out_mm": 110.0, "cl_in_mm": 10.0,
+        "temperature_k": 310.15
+      },
+      "expected": -67.3262175975,
+      "analytical_reference": "Numerator = 5 + 5.8 + 4.5 = 15.3; Denominator = 140 + 0.48 + 49.5 = 189.98; V_m = (RT/F)*ln(15.3/189.98)*1000 = -67.3262175975 mV, strictly less negative than E_K (-89.06 mV).",
+      "abs_tol": 1e-9,
+      "rel_tol": 1e-9
+    },
+    {
+      "id": "MPOT_07",
+      "category": "invariant",
+      "function": "ghk_voltage_mv",
+      "input": {
+        "p_k": 10.0, "k_out_mm": 5.0, "k_in_mm": 140.0,
+        "p_na": 0.4, "na_out_mm": 145.0, "na_in_mm": 12.0,
+        "p_cl": 4.5, "cl_out_mm": 110.0, "cl_in_mm": 10.0,
+        "temperature_k": 310.15
+      },
+      "expected": -67.3262175975,
+      "analytical_reference": "Multiplying all permeabilities (P_K, P_Na, P_Cl) by a common positive factor (10) cancels identically in the GHK ratio, leaving V_m unchanged (-67.3262175975 mV).",
+      "abs_tol": 1e-9,
+      "rel_tol": 1e-9
+    },
+    {
+      "id": "MPOT_08",
+      "category": "sign_convention",
+      "function": "membrane_potential_mv",
+      "input": {"v_in_mv": -50.0, "v_out_mv": 20.0},
+      "expected": -70.0,
+      "analytical_reference": "Under the standard physiological convention V_m = V_in - V_out: (-50.0) - (+20.0) = -70.0 mV.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "MPOT_09",
+      "category": "unit_consistency",
+      "function": "convert_voltage",
+      "input": {"value": -70.0, "from_unit": "mV", "to_unit": "V"},
+      "expected": -0.07,
+      "analytical_reference": "1 mV = 10^-3 V, so -70.0 mV = -0.070 V exactly.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "MPOT_10",
+      "category": "normal",
+      "function": "membrane_charge_coulombs",
+      "input": {"capacitance_f": 1e-10, "voltage_v": -0.07},
+      "expected": -7e-12,
+      "analytical_reference": "From Q = C_m * V_m: (1e-10 F) * (-0.07 V) = -7.0e-12 C (negative excess charge on the intracellular leaflet).",
+      "abs_tol": 1e-20,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "MPOT_11",
+      "category": "conceptual_consistency",
+      "function": "classify_potential_shift",
+      "input": {"v_initial_mv": -70.0, "v_final_mv": -55.0},
+      "expected": "depolarization",
+      "analytical_reference": "Delta V_m = (-55) - (-70) = +15 mV > 0; shifting V_m to a less negative value is depolarization.",
+      "abs_tol": 0.0,
+      "rel_tol": 0.0
+    },
+    {
+      "id": "MPOT_12",
+      "category": "invalid",
+      "function": "nernst_potential_mv",
+      "input": {"c_out_mm": 5.0, "c_in_mm": 140.0, "valence": 0, "temperature_k": 310.15},
+      "expected_exception": "ValueError",
+      "analytical_reference": "An uncharged solute (valence z = 0) has no electrical force term and causes division by zero in the Nernst equation.",
+      "abs_tol": 0.0,
+      "rel_tol": 0.0
+    }
+  ]
+}
